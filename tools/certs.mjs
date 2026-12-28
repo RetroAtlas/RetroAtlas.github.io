@@ -20,7 +20,13 @@ async function catalogSites() {
 
 function peerCertificate(ip, host) {
   return new Promise((resolve) => {
-    const socket = tls.connect({ host: ip, port: 443, servername: host, rejectUnauthorized: false, timeout: 15000 });
+    const socket = tls.connect({
+      host: ip,
+      port: 443,
+      servername: host,
+      rejectUnauthorized: false,
+      timeout: 15000,
+    });
     const finish = (cert) => {
       socket.destroy();
       resolve(cert);
@@ -42,8 +48,15 @@ async function originCertificate(host) {
 async function edge(host) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const res = await fetch(`https://${host}/`, { redirect: "manual", signal: AbortSignal.timeout(20000) });
-      const from = res.headers.has("cf-mitigated") ? "challenge" : res.headers.has("x-github-request-id") ? "GitHub" : "Cloudflare";
+      const res = await fetch(`https://${host}/`, {
+        redirect: "manual",
+        signal: AbortSignal.timeout(20000),
+      });
+      const from = res.headers.has("cf-mitigated")
+        ? "challenge"
+        : res.headers.has("x-github-request-id")
+          ? "GitHub"
+          : "Cloudflare";
       return { status: res.status, from };
     } catch {}
   }
@@ -71,9 +84,18 @@ const hosts = process.argv.slice(2);
 const sites = hosts.length ? hosts.map((host) => ({ host, live: true })) : await catalogSites();
 const results = await Promise.all(sites.map(check));
 
-const rows = [["site", "GitHub certificate", "expires", "edge", ""], ...results.map((r) => [r.host, r.held, r.expiry, r.status, r.problem])];
+const rows = [
+  ["site", "GitHub certificate", "expires", "edge", ""],
+  ...results.map((r) => [r.host, r.held, r.expiry, r.status, r.problem]),
+];
 const widths = rows[0].map((_, i) => Math.max(...rows.map((row) => row[i].length)));
-for (const row of rows) console.log(row.map((cell, i) => cell.padEnd(widths[i])).join("  ").trimEnd());
+for (const row of rows)
+  console.log(
+    row
+      .map((cell, i) => cell.padEnd(widths[i]))
+      .join("  ")
+      .trimEnd(),
+  );
 
 if (process.env.GITHUB_ACTIONS) {
   for (const r of results) if (r.problem) console.log(`::error title=${r.host}::${r.problem}`);

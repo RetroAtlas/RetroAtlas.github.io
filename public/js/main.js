@@ -38,7 +38,8 @@ function card(map) {
 
   const foot = el("div", "card-foot");
   const started = new Date(map.started);
-  if (!Number.isNaN(started.getTime())) foot.append(el("span", null, `Started ${month.format(started)}`));
+  if (!Number.isNaN(started.getTime()))
+    foot.append(el("span", null, `Started ${month.format(started)}`));
   if (offsite) foot.append(el("span", "offsite", `↗ ${new URL(map.url, location.href).host}`));
   if (foot.hasChildNodes()) node.append(foot);
 

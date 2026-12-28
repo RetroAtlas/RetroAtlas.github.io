@@ -6,14 +6,21 @@ Guidance for AI agents working in this repo. Read [README.md](README.md) first �
 
 It is the landing page for [retroatlas.org](https://retroatlas.org/), and deliberately holds no shared viewer code. Each map is its own repo with its own extraction tooling and its own viewer, and they are at very different stages of maturity — extracting a common library before three or four of them exist would mean designing the interface around whichever one happens to be furthest along. When that extraction does happen it belongs in its own repo, and this one becomes a consumer of it like any map.
 
+## Before a commit
+
+- `npm test`, `npm run lint` and `npm run format:check`, after `npm ci` once per clone.
+
 ## Conventions
 
-- The deployed site is `public/`, and the host serves that directory — repo artefacts (`README.md`, this file) then cannot ship by accident. The Pages deploy is a job in [.github/workflows/ci.yml](.github/workflows/ci.yml), copied from OddworldMap's with its action versions. A check belongs in the same file and in the deploy's `needs`; one in a workflow of its own would gate nothing.
+- The deployed site is `public/`, and the host serves that directory — repo artefacts (`README.md`, this file) then cannot ship by accident.
+- The Pages deploy is the last job of [.github/workflows/ci.yml](.github/workflows/ci.yml) and `needs` every other job in it, so a push to `main` publishes only what passed; a check that lands in a workflow of its own would gate nothing.
+- The site is uploaded in a job of its own beside the checks, since GitHub can list an artifact some time after its upload and a deploy that looks too soon finds none.
 - Dependency-free ES modules, no build step, no framework. The page must work when opened from a plain static server.
 - `public/catalog.json` is the single source of truth. Adding, renaming or retiring a map is a catalog edit; if it ever requires touching `index.html`, the page has grown a hardcoded assumption that should go back into the data.
 - Search matches every term against one flattened haystack per map, so a query like `playstation oddworld` narrows rather than widens. Keep new catalog fields in `haystack()` if they are worth searching.
 - `/` focuses the search box and `Escape` clears it, matching the viewers this page links to.
-- The contact address is never written out under `public/`: `main.js` joins it from its parts at runtime, out of reach of scrapers that read the source. Anything else on the page that needs it builds it the same way.
+- The contact address is never written out under `public/`: `main.js` joins it from its parts at runtime, out of reach of scrapers that read the source. Anything else on the page that needs it builds it the same way, and a unit test holds the source to that.
+- Prettier owns js/css/html formatting (`.prettierrc`: printWidth 100, defaults otherwise), and its version is pinned exactly because its output depends on it: bump it deliberately, reformat the tree in a commit of its own and list that commit in `.git-blame-ignore-revs`.
 
 ## The social card
 

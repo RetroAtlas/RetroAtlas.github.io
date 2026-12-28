@@ -7,3 +7,6 @@ Thumbs.db
 
 # per-machine agent settings
 .claude/settings.local.json
+
+# Node
+node_modules/

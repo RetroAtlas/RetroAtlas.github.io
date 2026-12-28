@@ -1,0 +1,17 @@
+{
+  "name": "retroatlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write \"**/*.{js,mjs,css,html}\"",
+    "format:check": "prettier --check \"**/*.{js,mjs,css,html}\"",
+    "lint": "eslint .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "eslint": "^9",
+    "globals": "^15",
+    "prettier": "3.9.5"
+  }
+}

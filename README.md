@@ -45,6 +45,15 @@ No build, no dependencies — the page is static and the modules are plain ES mo
 python3 -m http.server 8477 -d public
 ```
 
+## Checks
+
+```bash
+npm ci
+npm run format:check && npm run lint && npm test
+```
+
+which is what CI runs on every push, before it deploys `public/`. The page itself needs none of it to run.
+
 ## Layout
 
 - `public/` — the deployed site; the host serves this directory and nothing above it.

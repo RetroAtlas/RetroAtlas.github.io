@@ -58,7 +58,9 @@ async function edge(host) {
           ? "GitHub"
           : "Cloudflare";
       return { status: res.status, from };
-    } catch {}
+    } catch {
+      // a request that fails is tried once more, then reported as no answer
+    }
   }
   return { status: 0, from: "" };
 }

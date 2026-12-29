@@ -78,7 +78,7 @@ The page itself needs none of it to run.
 
 ## Licensing
 
-Copyright (C) 2026 mariobob, under GPL-2.0 (see [LICENSE](LICENSE)), matching the maps it indexes.
+Copyright (C) 2026 mariobob, under GPL-3.0 or any later version (see [LICENSE](LICENSE)), matching the maps it indexes.
 The licence covers the code here and nothing else — the RetroAtlas name and wordmark are not licensed with it.
 
 This repo holds no extracted game data; it is a card index.
